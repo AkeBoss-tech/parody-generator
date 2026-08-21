@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "parody-generator"
+version = "0.2.0"
+description = "Constraint-first parody lyric generation and singing-practice analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Akash"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+pronunciation = ["pronouncing>=0.2.0"]
+
+[project.scripts]
+parody-generator = "parody_generator.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/parody_generator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
